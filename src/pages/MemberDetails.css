@@ -1,0 +1,160 @@
+.member-details-page {
+
+    min-height:100vh;
+
+    background-image:url("../assets/spiti-bg.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+}
+
+
+
+.member-details-overlay {
+
+    min-height:100vh;
+
+    background:rgba(0,0,0,0.65);
+
+}
+
+
+
+.member-details-card {
+
+
+    width:420px;
+
+    max-width:90%;
+
+
+    margin:60px auto;
+
+
+    padding:35px;
+
+
+    color:white;
+
+
+    text-align:center;
+
+
+    background:rgba(255,255,255,0.12);
+
+
+    backdrop-filter:blur(12px);
+
+
+    border-radius:20px;
+
+
+}
+
+
+
+
+.details-avatar {
+
+
+    height:130px;
+
+    width:130px;
+
+
+    margin:auto;
+
+
+    border-radius:50%;
+
+
+    overflow:hidden;
+
+
+    background:#eee;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+    font-size:60px;
+
+
+}
+
+
+
+.details-avatar img {
+
+
+    height:100%;
+
+    width:100%;
+
+
+    object-fit:cover;
+
+
+}
+
+
+
+
+.member-details-card h1 {
+
+
+    margin:25px 0;
+
+
+}
+
+
+
+
+
+.member-info {
+
+
+    text-align:left;
+
+}
+
+
+
+.member-info p {
+
+
+    margin:15px 0;
+
+}
+
+
+
+
+.back-btn {
+
+
+    margin-top:25px;
+
+
+    padding:12px 25px;
+
+
+    border:none;
+
+
+    border-radius:10px;
+
+
+    cursor:pointer;
+
+
+}

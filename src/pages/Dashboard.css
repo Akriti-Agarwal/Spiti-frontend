@@ -1,0 +1,565 @@
+/* ===================================
+   MOBILE FIRST EXPEDITION DASHBOARD
+=================================== */
+
+
+.dashboard {
+
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+        rgba(4,12,20,0.75),
+        rgba(4,12,20,0.9)
+    ),
+    url("../assets/Dashboard-bg.jpg");
+
+    background-size:cover;
+    background-position:center;
+
+}
+
+
+.dashboard-overlay {
+
+    min-height:100vh;
+
+    backdrop-filter:blur(5px);
+
+}
+
+
+
+.dashboard-content {
+
+    width:100%;
+
+    padding:20px 16px 35px;
+
+}
+
+
+/* ==========================
+   WELCOME
+========================== */
+
+
+.welcome {
+
+    color:white;
+
+    margin-bottom:22px;
+
+}
+
+
+
+.welcome h1 {
+
+    font-size:26px;
+
+    line-height:1.2;
+
+    margin:0;
+
+}
+
+
+.welcome p {
+
+    color:#cbd5e1;
+
+    margin-top:8px;
+
+    font-size:14px;
+
+}
+
+
+
+/* ==========================
+   HERO CARD
+========================== */
+
+
+.hero-trip-card {
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    box-shadow:
+
+    0 15px 35px rgba(0,0,0,.45);
+
+    margin-bottom:20px;
+
+}
+
+
+
+
+.hero-image {
+    height: 220px;
+    background-image: url("../assets/spiti.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+
+
+.hero-overlay {
+
+
+    position:absolute;
+
+    inset:0;
+
+
+    display:flex;
+
+    align-items:flex-end;
+
+
+    padding:20px;
+
+
+    background:
+
+    linear-gradient(
+        transparent,
+        rgba(0,0,0,.8)
+    );
+
+
+}
+
+
+
+.trip-header h2 {
+
+
+    color:white;
+
+    font-size:24px;
+
+    margin:0 0 12px;
+
+}
+
+
+
+.trip-badges {
+
+
+    display:flex;
+
+    gap:8px;
+
+    flex-wrap:wrap;
+
+}
+
+
+
+.status-badge,
+.official-badge {
+
+
+    padding:7px 12px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+
+}
+
+
+
+.status-badge {
+
+
+    background:#16a34a;
+
+    color:white;
+
+}
+
+
+
+.official-badge {
+
+
+    background:
+    rgba(255,255,255,.18);
+
+
+    color:white;
+
+    backdrop-filter:blur(10px);
+
+}
+
+
+
+/* ==========================
+   OVERVIEW HORIZONTAL SCROLL
+========================== */
+
+
+.overview-grid {
+
+
+    display:flex;
+
+    overflow-x:auto;
+
+    gap:14px;
+
+    padding-bottom:10px;
+
+    margin-bottom:25px;
+
+
+}
+
+
+
+.overview-grid::-webkit-scrollbar {
+
+    display:none;
+
+}
+
+
+
+.overview-card {
+
+
+    min-width:150px;
+
+
+    background:
+
+    rgba(255,255,255,.13);
+
+
+    border:
+
+    1px solid rgba(255,255,255,.18);
+
+
+    border-radius:18px;
+
+
+    padding:18px;
+
+
+    color:white;
+
+
+    backdrop-filter:blur(15px);
+
+
+}
+
+
+
+.overview-card h3 {
+
+
+    margin:0;
+
+    font-size:28px;
+
+}
+
+
+
+.overview-card span {
+
+
+    display:block;
+
+    margin-top:10px;
+
+    color:#cbd5e1;
+
+    font-size:13px;
+
+
+}
+
+
+
+.overview-card strong {
+
+
+    display:block;
+
+    margin-top:5px;
+
+    font-size:18px;
+
+}
+
+
+
+/* ==========================
+   QUICK ACTIONS
+========================== */
+
+
+.section-title {
+
+
+    color:white;
+
+    font-size:22px;
+
+    margin:20px 0 15px;
+
+}
+
+
+
+.quick-actions {
+
+
+    display:grid;
+
+
+    grid-template-columns:
+
+    repeat(3,1fr);
+
+
+    gap:12px;
+
+
+}
+
+
+
+.action-card {
+
+
+    aspect-ratio:1/1;
+
+
+    border-radius:20px;
+
+
+    background:
+
+    rgba(255,255,255,.13);
+
+
+    border:
+
+    1px solid rgba(255,255,255,.2);
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    flex-direction:column;
+
+
+    color:white;
+
+
+    font-size:28px;
+
+
+    backdrop-filter:blur(15px);
+
+
+    transition:.25s;
+
+
+}
+
+
+
+.action-card p {
+
+
+    font-size:12px;
+
+    margin:8px 0 0;
+
+}
+
+
+
+.action-card:active {
+
+
+    transform:scale(.92);
+
+
+}
+
+
+
+/* ==========================
+   ACTIVITY SECTION
+========================== */
+
+
+.dashboard-bottom {
+
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+
+}
+
+
+
+.recent-activity {
+
+
+    background:
+
+    rgba(255,255,255,.13);
+
+
+    border-radius:20px;
+
+
+    padding:20px;
+
+
+    color:white;
+
+
+    backdrop-filter:blur(15px);
+
+
+}
+
+
+
+.recent-activity h2 {
+
+
+    font-size:20px;
+
+}
+
+
+
+.recent-activity ul {
+
+
+    padding-left:15px;
+
+}
+
+
+
+.recent-activity li {
+
+
+    margin:12px 0;
+
+    font-size:14px;
+
+}
+
+
+
+/* ==========================
+   PROFILE / LOGOUT
+========================== */
+
+.side-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;          /* Increase this value for more space */
+    margin-top: 20px;
+}
+.small-card {
+    width: 240px;
+    height: 170px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+
+    border-radius: 24px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.small-card:hover {
+    transform: translateY(-5px);
+}
+
+
+.small-card p {
+
+
+    font-size:13px;
+
+    margin:8px 0 0;
+
+}
+
+
+
+/* ==========================
+   TABLET
+========================== */
+
+
+@media(min-width:768px){
+
+
+.dashboard-content{
+
+    max-width:700px;
+
+    margin:auto;
+
+}
+
+
+.hero-image{
+
+    height:280px;
+
+}
+
+
+
+}
+.map-section {
+    margin-top: 40px;
+}
+
+.map-section .leaflet-container {
+    border-radius: 20px;
+    overflow: hidden;
+}

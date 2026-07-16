@@ -1,0 +1,293 @@
+.members-page {
+
+    min-height: 100vh;
+
+    background-image: url("../assets/spiti-bg.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+}
+
+
+
+.members-overlay {
+
+    min-height: 100vh;
+
+    background: rgba(0,0,0,0.65);
+
+}
+
+
+
+.members-content {
+
+    padding: 40px 70px;
+
+}
+
+
+
+.members-content h1 {
+
+    color: white;
+
+    text-align: center;
+
+    font-size: 38px;
+
+    margin-bottom: 10px;
+
+}
+
+
+
+.subtitle {
+
+    color: #ddd;
+
+    text-align: center;
+
+    margin-bottom: 40px;
+
+    font-size: 18px;
+
+}
+
+
+
+.members-grid {
+
+
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(280px, 1fr)
+    );
+
+    gap: 30px;
+
+}
+
+
+
+
+.member-card {
+
+
+    background: rgba(255,255,255,0.12);
+
+
+    backdrop-filter: blur(12px);
+
+
+    border-radius: 20px;
+
+
+    padding: 25px;
+
+
+    color:white;
+
+
+    text-align:center;
+
+
+    transition:0.3s;
+
+
+}
+
+
+
+
+.member-card:hover {
+
+
+    transform: translateY(-8px);
+
+
+}
+
+
+
+
+
+.avatar {
+
+
+    width:100px;
+
+    height:100px;
+
+
+    border-radius:50%;
+
+
+    margin:auto;
+
+
+    overflow:hidden;
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+    background:#eee;
+
+
+    font-size:45px;
+
+
+}
+
+
+
+
+
+.avatar img {
+
+
+    width:100%;
+
+    height:100%;
+
+
+    object-fit:cover;
+
+
+}
+
+
+
+
+
+.member-card h3 {
+
+
+    margin-top:20px;
+
+
+    font-size:24px;
+
+
+}
+
+
+
+
+
+.member-card p {
+
+
+    margin:10px 0;
+
+
+    color:#eee;
+
+
+}
+
+
+
+
+.member-actions {
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    gap:12px;
+
+
+    margin-top:25px;
+
+
+}
+
+
+
+
+
+.member-actions button {
+
+
+    padding:12px;
+
+
+    border:none;
+
+
+    border-radius:10px;
+
+
+    cursor:pointer;
+
+
+    font-size:15px;
+
+
+    transition:0.3s;
+
+
+}
+
+
+
+
+.details-btn {
+
+
+    background:#3498db;
+
+    color:white;
+
+
+}
+
+
+
+.role-btn {
+
+
+    background:#9b59b6;
+
+    color:white;
+
+
+}
+
+
+
+.remove-btn {
+
+
+    background:#e74c3c;
+
+    color:white;
+
+
+}
+
+
+
+
+.member-actions button:hover {
+
+
+    transform:scale(1.05);
+
+
+}

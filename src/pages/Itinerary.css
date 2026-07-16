@@ -1,0 +1,333 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#08111f,#0f1f35,#162b45);
+}
+
+/* ===========================
+   Main Container
+=========================== */
+
+.itinerary-container{
+
+    width:90%;
+    max-width:1350px;
+    margin:40px auto;
+
+}
+
+.itinerary-title{
+
+    text-align:center;
+    color:white;
+    font-size:40px;
+    font-weight:700;
+    margin-bottom:35px;
+
+}
+
+/* ===========================
+   Card
+=========================== */
+
+.itinerary-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    display:grid;
+
+    grid-template-columns:320px 90px 1fr 140px;
+
+    gap:20px;
+
+    align-items:center;
+
+    padding:14px;
+
+    margin-bottom:24px;
+
+    box-shadow:0 12px 25px rgba(0,0,0,.18);
+
+    transition:.3s;
+
+}
+
+.itinerary-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.22);
+
+}
+
+/* ===========================
+   Image
+=========================== */
+
+.image-section{
+
+    height:210px;
+
+}
+
+.day-image{
+
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:18px;
+
+}
+
+/* ===========================
+   Day Section
+=========================== */
+
+.day-section{
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    border-right:2px solid #ececec;
+
+    height:170px;
+
+}
+
+.day-text{
+
+    font-size:20px;
+    color:#444;
+    font-weight:600;
+
+}
+
+.day-section h1{
+
+    font-size:46px;
+    color:#222;
+    margin-top:5px;
+
+}
+
+/* ===========================
+   Content
+=========================== */
+
+.content-section{
+
+    padding-right:10px;
+
+}
+
+.route-title{
+
+    color:#1667ff;
+    font-size:26px;
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+.description{
+
+    font-size:16px;
+
+    line-height:1.35;
+
+    color:#555;
+
+    text-align:justify;
+
+}
+
+/* ===========================
+   Location
+=========================== */
+
+.location-card{
+
+    width:140px;
+
+    height:170px;
+
+    background:#eef5ff;
+
+    border-radius:18px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+}
+
+.location-icon{
+
+    font-size:28px;
+
+    margin-bottom:10px;
+
+}
+
+.location-card span{
+
+    font-size:12px;
+
+    letter-spacing:2px;
+
+    color:#5d7fb6;
+
+    font-weight:700;
+
+}
+
+.location-card h3{
+
+    margin-top:10px;
+
+    font-size:20px;
+
+    color:#1667ff;
+
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media(max-width:1100px){
+
+.itinerary-card{
+
+    grid-template-columns:1fr;
+
+}
+
+.day-section{
+
+    border-right:none;
+
+    border-bottom:2px solid #ececec;
+
+    height:auto;
+
+    padding-bottom:15px;
+
+}
+
+.location-card{
+
+    width:100%;
+
+    height:auto;
+
+    padding:18px;
+
+}
+
+.image-section{
+
+    height:230px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.itinerary-container{
+
+    width:95%;
+
+}
+
+.itinerary-title{
+
+    font-size:32px;
+
+}
+
+.image-section{
+
+    height:200px;
+
+}
+
+.route-title{
+
+    font-size:22px;
+
+}
+
+.description{
+
+    font-size:15px;
+
+}
+
+.day-section h1{
+
+    font-size:38px;
+
+}
+
+.location-card h3{
+
+    font-size:18px;
+
+}
+
+}
+.gps-card {
+
+    margin-top:30px;
+
+    width:300px;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    background:
+    rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(12px);
+
+    color:white;
+
+    border:
+    1px solid rgba(255,255,255,0.25);
+
+}
+
+
+.gps-card h3 {
+
+    font-size:22px;
+
+    margin-bottom:15px;
+
+}
+
+
+.gps-card p {
+
+    margin:8px 0;
+
+}
