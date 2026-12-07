@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import api from "../api/axios";
 import { useNavigate } from "react-router-dom";
 import "./ChangePassword.css";
 
@@ -22,50 +22,43 @@ function ChangePassword() {
 
     };
 
-    const handleSubmit = async (e) => {
+    
+const handleSubmit = async (e) => {
 
-        e.preventDefault();
+    e.preventDefault();
 
-        if (passwords.newPassword !== passwords.confirmPassword) {
+    if (passwords.newPassword !== passwords.confirmPassword) {
+        alert("New Password and Confirm Password do not match.");
+        return;
+    }
 
-            alert("New Password and Confirm Password do not match.");
-            return;
+    try {
 
-        }
+        await api.put(
+            "/auth/change-password",
+            {
+                oldPassword: passwords.currentPassword,
+                newPassword: passwords.newPassword
+            }
+        );
 
-        try {
+        alert("Password Changed Successfully!");
 
-            const token = localStorage.getItem("token");
+        navigate("/profile");
 
-            await axios.put(
-                "http://localhost:8080/api/auth/change-password",
-                {
-                    oldPassword: passwords.currentPassword,
-                    newPassword: passwords.newPassword
-                },
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
-            );
+    } catch (error) {
 
-            alert("Password Changed Successfully!");
+        console.log(error);
 
-            navigate("/profile");
+        alert(
+            error.response?.data ||
+            "Unable to change password."
+        );
 
-        } catch (error) {
+    }
 
-            console.log(error);
+};
 
-            alert(
-                error.response?.data ||
-                "Unable to change password."
-            );
-
-        }
-
-    };
 
     return (
 

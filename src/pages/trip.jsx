@@ -1,16 +1,19 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api/axios";
 
 function Trip(){
 
     const [trip,setTrip]=useState(null);
 
-    useEffect(()=>{
+    useEffect(() => {
 
-        axios.get("http://localhost:8080/api/trip")
-        .then(res=>setTrip(res.data));
+    api.get("/trip")
+        .then((res) => setTrip(res.data))
+        .catch((error) => {
+            console.log("Failed to fetch trip:", error);
+        });
 
-    },[]);
+}, []);
 
     if(!trip) return <h2>Loading...</h2>;
 

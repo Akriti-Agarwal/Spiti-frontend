@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import "./Itinerary.css";
 
@@ -6,36 +7,29 @@ function Itinerary() {
 
     const [days, setDays] = useState([]);
 
-    useEffect(() => {
+    
+useEffect(() => {
 
-        const fetchItinerary = async () => {
+    const fetchItinerary = async () => {
 
-            try {
+        try {
 
-                const token = localStorage.getItem("token");
+            const response = await api.get("/trip/itinerary");
 
-                const response = await axios.get(
-                    "http://localhost:8080/api/trip/itinerary",
-                    {
-                        headers: {
-                            Authorization: `Bearer ${token}`
-                        }
-                    }
-                );
+            setDays(response.data);
 
-                setDays(response.data);
+        } catch (error) {
 
-            } catch (error) {
+            console.error(error);
 
-                console.error(error);
+        }
 
-            }
+    };
 
-        };
+    fetchItinerary();
 
-        fetchItinerary();
+}, []);
 
-    }, []);
 
     return (
 

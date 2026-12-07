@@ -3,7 +3,7 @@ import Footer from "../components/Footer";
 import "./Dashboard.css";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api/axios";
 import { updateLocation } from "../api/location";
 import { fetchDashboard } from "../api/dashboard";
 import LiveMap from "../components/LiveMap";
@@ -57,26 +57,17 @@ function Dashboard() {
     useEffect(() => {
         const token = localStorage.getItem("token");
 
-        axios
-            .get("http://localhost:8080/api/trip", {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
-            })
-            .then((response) => setTrip(response.data))
-            .catch(console.log);
-
-        axios
-            .get("http://localhost:8080/api/members", {
-                headers: {
-                    Authorization: `Bearer ${token}`
-                }
-            })
-            .then((response) => {
-                console.log("Members:", response.data);
-                setMembers(response.data);
-            })
-            .catch(console.log);
+        api
+    .get("/trip")
+    .then((response) => setTrip(response.data))
+    .catch(console.log);
+        api
+    .get("/members")
+    .then((response) => {
+        console.log("Members:", response.data);
+        setMembers(response.data);
+    })
+    .catch(console.log);
     }, []);
     useEffect(() => {
 
@@ -155,7 +146,60 @@ function Dashboard() {
 }, [dashboard]);
    
 
-        
+useEffect(() => {
+
+    if (!dashboard) return;
+
+    connectWebSocket(1, (receivedLocation) => {
+
+        console.log("Received:", receivedLocation);
+
+        setLiveLocations((prev) => [
+            ...prev.filter(
+                (loc) => loc.userId !== receivedLocation.userId
+            ),
+            receivedLocation
+        ]);
+
+    });
+
+    return () => {
+        disconnectWebSocket();
+    };
+
+}, [dashboard]);
+
+
+useEffect(() => {
+
+    if (!dashboard) return;
+
+    api.get("/location/current/1")
+        .then((response) => {
+
+            console.log("Initial locations:", response.data);
+
+            setLiveLocations((prev) => {
+
+                const locationsMap = new Map(
+                    prev.map((loc) => [loc.userId, loc])
+                );
+
+                response.data.forEach((location) => {
+                    if (!locationsMap.has(location.userId)) {
+                        locationsMap.set(location.userId, location);
+                    }
+                });
+
+                return Array.from(locationsMap.values());
+            });
+
+        })
+        .catch((error) => {
+            console.log("Failed to fetch initial locations:", error);
+        });
+
+}, [dashboard]);
 
     const logout = () => {
         localStorage.removeItem("token");

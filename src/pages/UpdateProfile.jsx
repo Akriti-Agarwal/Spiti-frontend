@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api/axios";
 import { useNavigate } from "react-router-dom";
 import "./UpdateProfile.css";
 
@@ -16,28 +16,16 @@ function UpdateProfile() {
 
     useEffect(() => {
 
-        const fetchProfile = async () => {
+       
+const fetchProfile = async () => {
+    try {
+        const response = await api.get("/users/me");
+        setUser(response.data);
+    } catch (error) {
+        console.log(error);
+    }
+};
 
-            try {
-
-                const token = localStorage.getItem("token");
-
-                const response = await axios.get(
-                    "http://localhost:8080/api/users/me",
-                    {
-                        headers: {
-                            Authorization: `Bearer ${token}`
-                        }
-                    }
-                );
-
-                setUser(response.data);
-
-            } catch (error) {
-                console.log(error);
-            }
-
-        };
 
         fetchProfile();
 
@@ -52,43 +40,38 @@ function UpdateProfile() {
 
     };
 
-    const handleSubmit = async (e) => {
+    
+const handleSubmit = async (e) => {
 
-        e.preventDefault();
+    e.preventDefault();
 
-        try {
+    try {
 
-            const token = localStorage.getItem("token");
+        await api.put(
+            "/auth/me",
+            {
+                name: user.name,
+                phoneNumber: user.phoneNumber
+            }
+        );
 
-            await axios.put(
-                "http://localhost:8080/api/auth/me",
-                {
-                    name: user.name,
-                    phoneNumber: user.phoneNumber
-                },
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
-            );
+        alert("Profile Updated Successfully!");
 
-            alert("Profile Updated Successfully!");
+        navigate("/profile");
 
-            navigate("/profile");
+    } catch (error) {
 
-        } catch (error) {
+        console.log(error);
 
-            console.log(error);
+        alert(
+            error.response?.data?.message ||
+            "Unable to update profile"
+        );
 
-            alert(
-                error.response?.data?.message ||
-                "Unable to update profile"
-            );
+    }
 
-        }
+};
 
-    };
 
     return (
 

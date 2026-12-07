@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../api/axios";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "./Members.css";
@@ -12,35 +12,18 @@ function Members() {
 
     const navigate = useNavigate();
 
+useEffect(() => {
 
-    useEffect(() => {
-
-        const token = localStorage.getItem("token");
-
-
-        axios.get("http://localhost:8080/api/members", {
-
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-
-        })
+    api.get("/members")
         .then((res) => {
-
             console.log(res.data);
             setMembers(res.data);
-
         })
         .catch((err) => {
-
             console.log(err);
-
         });
 
-
-    }, []);
-
-
+}, []);
 
     const viewMember = (member) => {
 
@@ -50,74 +33,43 @@ function Members() {
 
     };
 
+const changeRole = async (id) => {
 
+    const role = window.prompt(
+        "Enter new role (ADMIN or TRAVELLER)"
+    );
 
-    const changeRole = async (id) => {
+    if (!role) return;
 
-        const token = localStorage.getItem("token");
+    try {
 
-
-        const role = window.prompt(
-            "Enter new role (ADMIN or TRAVELLER)"
+        await api.put(
+            `/members/${id}/role`,
+            {
+                role: role.toUpperCase()
+            }
         );
 
+        alert("Role updated successfully");
 
-        if (!role) return;
-
-
-        try {
-
-
-            await axios.put(
-
-                `http://localhost:8080/api/members/${id}/role`,
-
-                {
-                    role: role.toUpperCase()
-                },
-
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
-
-            );
-
-
-            alert("Role updated successfully");
-
-
-            setMembers(prev =>
-
-                prev.map(member =>
-
-                    member.id === id
-
+        setMembers(prev =>
+            prev.map(member =>
+                member.id === id
                     ? {
                         ...member,
                         role: role.toUpperCase()
                     }
-
                     : member
+            )
+        );
 
-                )
+    }
+    catch(err) {
+        console.log(err);
+        alert("Failed to update role");
+    }
 
-            );
-
-
-        }
-        catch(err) {
-
-            console.log(err);
-            alert("Failed to update role");
-
-        }
-
-    };
-
-
-
+};
     const removeMember = async (id) => {
 
 
@@ -136,17 +88,8 @@ function Members() {
         try {
 
 
-            await axios.delete(
-
-                `http://localhost:8080/api/members/${id}`,
-
-                {
-                    headers:{
-                        Authorization:`Bearer ${token}`
-                    }
-                }
-
-            );
+            
+await api.delete(`/members/${id}`);
 
 
             setMembers(prev =>

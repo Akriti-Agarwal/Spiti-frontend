@@ -1,3 +1,4 @@
+
 import api from "./axios";
 
 // Register
@@ -12,32 +13,20 @@ export const loginUser = async (loginData) => {
     return response.data;
 };
 
+// Get Profile
 export const getProfile = async () => {
-     const token = localStorage.getItem("token");
-    const response = await api.get("/profile/me", {
-        headers: {
-            Authorization: `Bearer ${token}`
-        }
-    });
+    const response = await api.get("/profile/me");
     return response.data;
 };
 
+// Update Profile
 export const updateProfile = async (profileData) => {
-    const token = localStorage.getItem("token");
-    const response = await api.put("/profile/me", profileData, {
-        headers: {
-            Authorization: `Bearer ${token}`
-        }
-    });
+    const response = await api.put("/profile/me", profileData);
     return response.data;
 };
 
+// Change Password
 export const changePassword = async (passwordData) => {
-    const token = localStorage.getItem("token");
-    const response = await api.put("/profile/change-password", passwordData, {
-        headers: {
-            Authorization: `Bearer ${token}`
-        }
-    });
+    const response = await api.put("/profile/change-password", passwordData);
     return response.data;
 };

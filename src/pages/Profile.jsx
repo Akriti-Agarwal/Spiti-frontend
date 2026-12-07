@@ -19,26 +19,15 @@ function Profile() {
 
     useEffect(() => {
 
-        const fetchProfile = async () => {
+       const fetchProfile = async () => {
+    try {
+        const response = await api.get("/profile/me");
+        setUser(response.data);
+    } catch (err) {
+        console.log(err);
+    }
+};
 
-            try {
-
-                const response = await axios.get(
-                    "http://localhost:8080/api/profile/me",
-                    {
-                        headers: {
-                            Authorization: `Bearer ${token}`
-                        }
-                    }
-                );
-
-                setUser(response.data);
-
-            } catch (err) {
-                console.log(err);
-            }
-
-        };
 
         fetchProfile();
 
@@ -46,36 +35,35 @@ function Profile() {
 
     const handleFileChange = async (e) => {
 
-        const file = e.target.files[0];
+    const file = e.target.files[0];
 
-        if (!file) return;
+    if (!file) return;
 
-        const formData = new FormData();
-        formData.append("file", file);
+    const formData = new FormData();
+    formData.append("file", file);
 
-        try {
+    try {
 
-            const response = await axios.post(
-                "http://localhost:8080/api/profile/upload-pfp",
-                formData,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                        "Content-Type": "multipart/form-data"
-                    }
+        const response = await api.post(
+            "/profile/upload-pfp",
+            formData,
+            {
+                headers: {
+                    "Content-Type": "multipart/form-data"
                 }
-            );
+            }
+        );
 
-            setUser({
-                ...user,
-                pfp: response.data.pfp
-            });
+        setUser({
+            ...user,
+            pfp: response.data.pfp
+        });
 
-        } catch (err) {
-            console.log(err);
-        }
+    } catch (err) {
+        console.log(err);
+    }
 
-    };
+};
 
     return (
 
