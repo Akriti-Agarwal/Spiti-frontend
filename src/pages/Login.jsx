@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { loginUser } from "../api/auth";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import "./Login.css";
-import loginBg from "../assets/dashboard-bg.jpg";
+import loginBg from "../assets/Dashboard-bg.jpg";
 
 function Login() {
 
