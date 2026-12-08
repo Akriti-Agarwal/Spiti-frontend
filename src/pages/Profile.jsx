@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import api from "../api/axios";
 import { useNavigate } from "react-router-dom";
 import "./Profile.css";
+const BACKEND_URL = "https://spiti-backend.onrender.com";
 
 function Profile() {
 
@@ -80,14 +81,14 @@ function Profile() {
                 <div className="avatar-container">
 
                     <img
-                        className="avatar-img"
-                        src={
-                            user.pfp
-                                ? user.pfp
-                                : "/images/default-avatar.png"
-                        }
-                        alt="Profile"
-                    />
+    className="avatar-img"
+    src={
+        user.pfp
+            ? user.pfp.replace("http://localhost:8080", BACKEND_URL)
+            : "/images/default-avatar.png"
+    }
+    alt="Profile"
+/>
 
                 </div>
 
