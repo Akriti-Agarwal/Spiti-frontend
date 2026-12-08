@@ -309,109 +309,55 @@
 }
 
 
-
 /* ==========================
    QUICK ACTIONS
 ========================== */
 
-
 .section-title {
-
-
-    color:white;
-
-    font-size:22px;
-
-    margin:20px 0 15px;
-
+    color: white;
+    font-size: 22px;
+    margin: 25px 0 18px;
 }
-
-
 
 .quick-actions {
-
-
-    display:grid;
-
-
-    grid-template-columns:
-
-    repeat(3,1fr);
-
-
-    gap:12px;
-
-
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 750px;
+    margin: 0 auto;
 }
-
-
 
 .action-card {
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.25);
 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
 
-    aspect-ratio:1/1;
-
-
-    border-radius:20px;
-
-
-    background:
-
-    rgba(255,255,255,.13);
-
-
-    border:
-
-    1px solid rgba(255,255,255,.2);
-
-
-    display:flex;
-
-
-    justify-content:center;
-
-    align-items:center;
-
-
-    flex-direction:column;
-
-
-    color:white;
-
-
-    font-size:28px;
-
-
-    backdrop-filter:blur(15px);
-
-
-    transition:.25s;
-
-
+    color: white;
+    font-size: 30px;
+    backdrop-filter: blur(15px);
+    transition: 0.25s;
+    cursor: pointer;
 }
-
-
 
 .action-card p {
-
-
-    font-size:12px;
-
-    margin:8px 0 0;
-
+    font-size: 14px;
+    margin: 10px 0 0;
 }
 
-
+.action-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.23);
+}
 
 .action-card:active {
-
-
-    transform:scale(.92);
-
-
+    transform: scale(0.95);
 }
-
-
 
 /* ==========================
    ACTIVITY SECTION

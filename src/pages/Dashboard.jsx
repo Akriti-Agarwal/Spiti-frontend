@@ -1,6 +1,7 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "./Dashboard.css";
+
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import api from "../api/axios";
@@ -368,26 +369,6 @@ useEffect(() => {
     >
         👥
         <p>Members</p>
-    </div>
-
-    <div className="action-card">
-        💬
-        <p>Chat</p>
-    </div>
-
-    <div className="action-card">
-        💰
-        <p>Expenses</p>
-    </div>
-
-    <div className="action-card">
-        📸
-        <p>Gallery</p>
-    </div>
-
-    <div className="action-card">
-        📢
-        <p>Notifications</p>
     </div>
 </div>
 <div className="dashboard-bottom">
