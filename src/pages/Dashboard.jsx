@@ -286,17 +286,7 @@ useEffect(() => {
                             <strong>{dashboard.weather}</strong>
                         </div>
 
-                        <div className="overview-card">
-                            <h3>🚐</h3>
-                            <span>Distance</span>
-                            <strong>340 km</strong>
-                        </div>
-
-                        <div className="overview-card">
-                            <h3>⛰</h3>
-                            <span>Progress</span>
-                            <strong>{dashboard.progress}%</strong>
-                        </div>
+                        
                     </div>
 
                     {/* <div className="gps-card">
