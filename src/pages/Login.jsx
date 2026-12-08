@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { loginUser } from "../api/auth";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import "./Login.css";
+import loginBg from "../assets/dashboard-bg.jpg";
+
 function Login() {
 
     const navigate = useNavigate();
@@ -37,7 +39,12 @@ function Login() {
     };
 
     return (
-    <div className="login-page">
+    <div
+    className="login-page"
+    style={{
+        backgroundImage: `url(${loginBg})`
+    }}
+>
         <div className="login-overlay">
 
             <div className="login-card">
