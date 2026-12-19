@@ -98,7 +98,7 @@ function Footer() {
             </div>
 
             <div className="ts-footer-bottom">
-                <p>© 2026 TripSync 2.0 — Crafted with care by Akriti Agarwal</p>
+                <p>© 2026 TripSync 2.0 — Dreamt, designed & built with ❤️ by Akriti Agarwal</p>
                 <span className="ts-footer-note">
                     Private trip dashboards &amp; live telemetry require per-trip approval.
                 </span>
