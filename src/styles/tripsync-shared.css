@@ -1,0 +1,453 @@
+/* Shared TripSync 2.0 Tokens, Badges & Reusable UI Primitives
+   Strictly scoped to `.ts-*` classes so existing Dashboard / Auth pages remain untouched. */
+
+:root {
+  --ts-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --ts-font-display: "Fraunces", Georgia, serif;
+
+  --ts-bg: #f5f7f6;
+  --ts-surface: #ffffff;
+  --ts-surface-muted: #eef2f0;
+  --ts-ink: #0f1f1c;
+  --ts-ink-muted: #4b5e59;
+  --ts-ink-subtle: #6e807b;
+
+  --ts-pine: #16423c;
+  --ts-pine-hover: #0f322d;
+  --ts-teal: #0d7a6f;
+  --ts-teal-soft: #e6f4f1;
+  --ts-amber: #b45309;
+  --ts-amber-soft: #fef3c7;
+
+  --ts-border: rgba(15, 31, 28, 0.09);
+  --ts-border-strong: rgba(15, 31, 28, 0.16);
+  --ts-shadow-sm: 0 2px 10px rgba(15, 31, 28, 0.05);
+  --ts-shadow-md: 0 12px 32px -10px rgba(15, 31, 28, 0.1);
+  --ts-shadow-lg: 0 24px 48px -16px rgba(15, 31, 28, 0.16);
+}
+
+/* Status Badges */
+.ts-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: var(--ts-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ts-badge--upcoming {
+  background: #e6f4f1;
+  color: #0d5c52;
+  border: 1px solid rgba(13, 122, 111, 0.22);
+}
+
+.ts-badge--active {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid rgba(5, 150, 105, 0.26);
+}
+
+.ts-badge--ongoing {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid rgba(180, 83, 9, 0.22);
+}
+
+.ts-badge--completed {
+  background: #edf1f0;
+  color: #445651;
+  border: 1px solid rgba(15, 31, 28, 0.12);
+}
+
+.ts-badge--inactive {
+  background: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid rgba(75, 85, 99, 0.22);
+}
+
+.ts-badge--pending {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid rgba(217, 119, 6, 0.28);
+}
+
+.ts-badge--approved {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid rgba(5, 150, 105, 0.26);
+}
+
+.ts-badge--rejected {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid rgba(220, 38, 38, 0.24);
+}
+
+.ts-badge--neutral {
+  background: #f1f5f4;
+  color: #334155;
+  border: 1px solid rgba(15, 31, 28, 0.12);
+}
+
+/* Presentation-only Timing Labels for UPCOMING trips */
+.ts-timing-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-family: var(--ts-font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ts-timing-pill.is-soon {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid rgba(217, 119, 6, 0.3);
+}
+
+.ts-timing-pill.is-later {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid rgba(37, 99, 235, 0.24);
+}
+
+/* Shared Buttons */
+.ts-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--ts-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  text-decoration: none;
+  line-height: 1.25;
+}
+
+.ts-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ts-btn--primary {
+  background: var(--ts-pine);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(22, 66, 60, 0.22);
+}
+
+.ts-btn--primary:hover:not(:disabled) {
+  background: var(--ts-pine-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(22, 66, 60, 0.28);
+}
+
+.ts-btn--secondary {
+  background: #ffffff;
+  color: var(--ts-ink);
+  border-color: var(--ts-border-strong);
+}
+
+.ts-btn--secondary:hover:not(:disabled) {
+  background: var(--ts-surface-muted);
+  border-color: rgba(15, 31, 28, 0.28);
+  transform: translateY(-1px);
+}
+
+.ts-btn--teal {
+  background: var(--ts-teal);
+  color: #ffffff;
+}
+
+.ts-btn--teal:hover:not(:disabled) {
+  background: #0a635a;
+  transform: translateY(-1px);
+}
+
+.ts-btn--ghost {
+  background: transparent;
+  color: var(--ts-ink);
+  border-color: transparent;
+}
+
+.ts-btn--ghost:hover:not(:disabled) {
+  background: rgba(15, 31, 28, 0.06);
+}
+
+.ts-btn--sm {
+  padding: 8px 14px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+/* Loading Skeletons */
+@keyframes tsShimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.ts-skeleton {
+  background: linear-gradient(90deg, #e7ecea 25%, #f2f5f4 50%, #e7ecea 75%);
+  background-size: 800px 100%;
+  animation: tsShimmer 1.5s infinite linear;
+  border-radius: 10px;
+}
+
+/* Shared Section Kicker & Back Navigation */
+.ts-section-kicker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ts-teal);
+  margin-bottom: 6px;
+}
+
+.ts-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 6px 0;
+  margin-bottom: 18px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ts-pine);
+  cursor: pointer;
+}
+
+.ts-back-link:hover {
+  color: var(--ts-teal);
+}
+
+/* Shared Notices, Alerts & Empty/Error States */
+.ts-api-notice {
+  margin-top: 24px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #78350f;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.ts-api-notice-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ts-api-notice-content svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #b45309;
+}
+
+.ts-api-notice code {
+  background: rgba(180, 83, 9, 0.1);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.ts-api-notice-close {
+  border: none;
+  background: transparent;
+  color: #92400e;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.ts-inline-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.ts-inline-alert.is-success {
+  background: #ecfdf5;
+  border: 1px solid rgba(5, 150, 105, 0.25);
+  color: #065f46;
+}
+
+.ts-inline-alert.is-error {
+  background: #fef2f2;
+  border: 1px solid rgba(220, 38, 38, 0.24);
+  color: #991b1b;
+}
+
+.ts-inline-alert span {
+  flex: 1;
+}
+
+.ts-inline-alert button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  padding: 2px;
+}
+
+.ts-state-box {
+  background: #ffffff;
+  border: 1px dashed var(--ts-border-strong);
+  border-radius: 18px;
+  padding: 44px 24px;
+  text-align: center;
+  color: var(--ts-ink-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.ts-state-box h3 {
+  margin: 4px 0 0;
+  color: var(--ts-ink);
+  font-size: 18px;
+}
+
+.ts-state-box p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  max-width: 440px;
+}
+
+.ts-state-box.is-error {
+  border-color: rgba(185, 28, 28, 0.25);
+  color: #991b1b;
+}
+
+/* Shared Info Items & Form Controls */
+.ts-info-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--ts-bg);
+  border: 1px solid var(--ts-border);
+}
+
+.ts-info-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--ts-teal-soft);
+  color: var(--ts-pine);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ts-info-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ts-ink-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ts-info-item strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+  color: var(--ts-ink);
+}
+
+.ts-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ts-field label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ts-ink);
+}
+
+.ts-req {
+  color: #b91c1c;
+}
+
+.ts-field input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--ts-border-strong);
+  background: #ffffff;
+  color: var(--ts-ink);
+  font-family: inherit;
+  font-size: 14.5px;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ts-field input:focus {
+  border-color: var(--ts-pine);
+  box-shadow: 0 0 0 3px rgba(22, 66, 60, 0.12);
+}
+
+.ts-field input:disabled {
+  background: var(--ts-surface-muted);
+  color: var(--ts-ink-muted);
+  cursor: not-allowed;
+}
+
+.ts-field input.has-error {
+  border-color: #dc2626;
+}
+
+.ts-field-error {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+.ts-field-hint {
+  font-size: 12px;
+  color: var(--ts-ink-subtle);
+}
+
+.ts-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+}

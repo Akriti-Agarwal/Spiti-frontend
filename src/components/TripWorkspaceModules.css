@@ -1,0 +1,576 @@
+/* TripSync 2.0 — SOS Management, Group Chat & Shared Gallery Styles */
+
+/* SOS Management */
+.ts-sos-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #b91c1c;
+  margin-bottom: 4px;
+}
+
+.ts-sos-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ts-sos-kpi {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--ts-border);
+  background: var(--ts-bg);
+}
+
+.ts-sos-kpi span {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ts-ink-muted);
+}
+
+.ts-sos-kpi strong {
+  font-family: var(--ts-font-display);
+  font-size: 22px;
+  color: var(--ts-ink);
+}
+
+.ts-sos-kpi.is-active {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.ts-sos-kpi.is-active strong {
+  color: #b91c1c;
+}
+
+.ts-sos-kpi.is-ack {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.ts-sos-kpi.is-ack strong {
+  color: #b45309;
+}
+
+.ts-sos-kpi.is-resolved {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.ts-sos-kpi.is-resolved strong {
+  color: #047857;
+}
+
+.ts-sos-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.ts-sos-manage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ts-sos-card {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--ts-border);
+  background: var(--ts-bg);
+}
+
+.ts-sos-card.is-active {
+  background: #fff5f5;
+  border-color: #fca5a5;
+  box-shadow: 0 8px 18px -12px rgba(185, 28, 28, 0.35);
+}
+
+.ts-sos-card.is-acknowledged {
+  background: #fffcf0;
+  border-color: #fcd34d;
+}
+
+.ts-sos-card.is-resolved {
+  background: #f8faf9;
+  border-color: var(--ts-border);
+}
+
+.ts-sos-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ts-sos-reporter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ts-sos-reporter strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14.5px;
+  color: var(--ts-ink);
+}
+
+.ts-sos-reporter span {
+  display: block;
+  font-size: 12px;
+  color: var(--ts-ink-muted);
+}
+
+.ts-sos-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ts-sos-dot.is-active {
+  background: #dc2626;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.22);
+}
+
+.ts-sos-dot.is-acknowledged {
+  background: #d97706;
+}
+
+.ts-sos-dot.is-resolved {
+  background: #059669;
+}
+
+.ts-sos-status-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ts-sos-status-pill.is-active {
+  background: #b91c1c;
+  color: #ffffff;
+}
+
+.ts-sos-status-pill.is-acknowledged {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fcd34d;
+}
+
+.ts-sos-status-pill.is-resolved {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.ts-sos-card-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ts-ink-muted);
+}
+
+.ts-sos-card-details div {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ts-sos-audit-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 10px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--ts-border);
+  font-size: 12px;
+  color: var(--ts-ink-muted);
+}
+
+.ts-sos-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.ts-sos-timeline-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--ts-border);
+  font-size: 12.5px;
+}
+
+.ts-sos-timeline-muted {
+  color: var(--ts-ink-muted);
+}
+
+.ts-sos-timeline-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--ts-ink-muted);
+}
+
+/* Group Chat */
+.ts-chat-shell {
+  display: flex;
+  flex-direction: column;
+}
+
+.ts-chat-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ts-chat-viewport {
+  height: 440px;
+  overflow-y: auto;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--ts-border);
+  background: var(--ts-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ts-chat-older-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.ts-chat-loading,
+.ts-chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ts-chat-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  max-width: 82%;
+}
+
+.ts-chat-row.is-other {
+  align-self: flex-start;
+}
+
+.ts-chat-row.is-own {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.ts-chat-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ts-pine);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ts-chat-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ts-chat-bubble-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ts-chat-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--ts-ink-subtle);
+}
+
+.ts-chat-row.is-own .ts-chat-meta {
+  justify-content: flex-end;
+}
+
+.ts-chat-meta strong {
+  color: var(--ts-ink-muted);
+}
+
+.ts-chat-bubble {
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ts-chat-row.is-other .ts-chat-bubble {
+  background: #ffffff;
+  border: 1px solid var(--ts-border);
+  color: var(--ts-ink);
+  border-bottom-left-radius: 4px;
+}
+
+.ts-chat-row.is-own .ts-chat-bubble {
+  background: var(--ts-pine);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.ts-chat-composer {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.ts-chat-composer textarea {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--ts-border-strong);
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ts-ink);
+  resize: none;
+  outline: none;
+}
+
+.ts-chat-composer textarea:focus {
+  border-color: var(--ts-pine);
+  box-shadow: 0 0 0 3px rgba(22, 66, 60, 0.12);
+}
+
+.ts-chat-composer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.ts-chat-char-count {
+  font-size: 11px;
+  color: var(--ts-ink-subtle);
+}
+
+/* Shared Trip Gallery */
+.ts-gal-head-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ts-gal-upload-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--ts-bg);
+  border: 1px solid var(--ts-border-strong);
+  margin-bottom: 14px;
+}
+
+.ts-gal-upload-preview img {
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--ts-border);
+}
+
+.ts-gal-upload-meta {
+  flex: 1;
+  min-width: 160px;
+}
+
+.ts-gal-upload-meta strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ts-ink);
+}
+
+.ts-gal-upload-meta span {
+  display: block;
+  font-size: 12px;
+  color: var(--ts-ink-muted);
+}
+
+.ts-gal-upload-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.ts-gal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.ts-gal-card {
+  border: 1px solid var(--ts-border);
+  border-radius: 14px;
+  background: var(--ts-bg);
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.ts-gal-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ts-border-strong);
+  box-shadow: var(--ts-shadow-sm);
+}
+
+.ts-gal-thumb {
+  height: 175px;
+  width: 100%;
+  background: #edf1f0;
+  overflow: hidden;
+}
+
+.ts-gal-thumb img,
+.ts-gal-thumb .ts-skeleton {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+
+.ts-gal-img-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ts-ink-subtle);
+}
+
+.ts-gal-card-foot {
+  padding: 10px 12px;
+}
+
+.ts-gal-card-foot strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ts-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ts-gal-card-foot span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ts-ink-muted);
+  margin-top: 2px;
+}
+
+.ts-gal-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.ts-modal-card.ts-gal-modal {
+  width: min(94vw, 760px);
+  max-width: 760px;
+  max-height: 90vh;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ts-gal-lightbox-img-wrap {
+  width: 100%;
+  max-height: 55vh;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0f1f1c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ts-gal-lightbox-img {
+  max-width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+  display: block;
+}
+
+.ts-gal-lightbox-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--ts-ink-muted);
+}
+
+@media (max-width: 680px) {
+  .ts-sos-kpi-row {
+    grid-template-columns: 1fr;
+  }
+
+  .ts-chat-row {
+    max-width: 92%;
+  }
+
+  .ts-chat-composer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ts-chat-composer-right {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}

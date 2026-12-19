@@ -1,74 +1,110 @@
-function Footer(){
+import { Link, useNavigate } from "react-router-dom";
+import { LuMountain, LuMapPin } from "react-icons/lu";
+import "./Footer.css";
 
-return(
+const FOOTER_DESTINATIONS = [
+    "Spiti Valley",
+    "Ladakh",
+    "Rajasthan",
+    "Kashmir",
+    "Meghalaya",
+    "Uttarakhand",
+];
 
-<footer
-id="contact"
-className="bg-slate-900 text-white py-10 mt-20"
->
+function Footer() {
+    const navigate = useNavigate();
 
-<div
-className="max-w-7xl mx-auto px-6 flex justify-between flex-wrap gap-8"
->
+    const handleDestinationClick = (destination) => {
+        navigate(`/explore?destination=${encodeURIComponent(destination)}#expeditions`);
+    };
 
-<div>
+    return (
+        <footer id="contact" className="ts-footer">
+            <div className="ts-footer-inner">
+                <div className="ts-footer-brand-col">
+                    <div className="ts-footer-brand">
+                        <span className="ts-footer-brand-icon">
+                            <LuMountain size={20} />
+                        </span>
+                        <div>
+                            <h3>TripSync 2.0</h3>
+                            <span>Expedition Discovery &amp; Coordination</span>
+                        </div>
+                    </div>
+                    <p className="ts-footer-tagline">
+                        Adventure begins where roads end. Discover vetted mountain and
+                        wilderness expeditions, submit membership requests, and unlock
+                        dedicated crew coordination once approved.
+                    </p>
+                </div>
 
-<h1
-className="text-3xl font-bold text-cyan-400"
->
+                <div className="ts-footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li>
+                            <Link to="/explore">Home</Link>
+                        </li>
+                        <li>
+                            <Link to="/explore#expeditions">Explore Trips</Link>
+                        </li>
+                        <li>
+                            <Link to="/my-trips">My Trips</Link>
+                        </li>
+                        <li>
+                            <Link to="/explore#how-it-works">About / How It Works</Link>
+                        </li>
+                        <li>
+                            <Link to="/profile">My Profile</Link>
+                        </li>
+                    </ul>
+                </div>
 
-Explore Spiti
+                <div className="ts-footer-col">
+                    <h4>Explore Destinations</h4>
+                    <ul className="ts-footer-dest-list">
+                        {FOOTER_DESTINATIONS.map((dest) => (
+                            <li key={dest}>
+                                <button
+                                    type="button"
+                                    onClick={() => handleDestinationClick(dest)}
+                                >
+                                    {dest}
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
 
-</h1>
+                <div className="ts-footer-col">
+                    <h4>Account &amp; Region</h4>
+                    <ul>
+                        <li>
+                            <Link to="/notifications">Notifications</Link>
+                        </li>
+                        <li>
+                            <Link to="/settings">Account Settings</Link>
+                        </li>
+                        <li>
+                            <Link to="/change-password">Change Password</Link>
+                        </li>
+                    </ul>
+                    <div className="ts-footer-contact" style={{ marginTop: "14px" }}>
+                        <p>
+                            <LuMapPin size={15} />
+                            <span>Himachal Pradesh, India</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
 
-<p className="mt-3 text-gray-300">
-
-Adventure begins where roads end.< br />
-Or lies within the road itself...
-
-
-</p>
-
-</div>
-
-<div>
-
-<h2 className="font-bold text-xl">
-
-Contact
-
-</h2>
-
-<p>
-
-📧 explore@spiti.com
-
-</p>
-
-<p>
-
-📍 Himachal Pradesh
-
-</p>
-
-</div>
-
-</div>
-
-<hr className="my-8"/>
-
-<p
-className="text-center text-gray-400"
->
-
-© 2026 Crafted with ❤️ by Akriti Agarwal
-
-</p>
-
-</footer>
-
-)
-
+            <div className="ts-footer-bottom">
+                <p>© 2026 TripSync 2.0 — Crafted with care by Akriti Agarwal</p>
+                <span className="ts-footer-note">
+                    Private trip dashboards &amp; live telemetry require per-trip approval.
+                </span>
+            </div>
+        </footer>
+    );
 }
 
 export default Footer;

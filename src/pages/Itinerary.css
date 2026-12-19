@@ -1,333 +1,187 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+.ts-itin-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ts-bg);
+  color: var(--ts-ink);
+  font-family: var(--ts-font-sans);
 }
 
-body{
-    background:linear-gradient(135deg,#08111f,#0f1f35,#162b45);
+.ts-itin-container {
+  flex: 1;
+  max-width: var(--ts-container);
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 24px 56px;
 }
 
-/* ===========================
-   Main Container
-=========================== */
-
-.itinerary-container{
-
-    width:90%;
-    max-width:1350px;
-    margin:40px auto;
-
+.ts-itin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
 }
 
-.itinerary-title{
-
-    text-align:center;
-    color:white;
-    font-size:40px;
-    font-weight:700;
-    margin-bottom:35px;
-
+.ts-itin-header-card {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  background: var(--ts-surface);
+  border: 1px solid var(--ts-border);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: var(--ts-shadow-sm);
+  margin-bottom: 24px;
 }
 
-/* ===========================
-   Card
-=========================== */
-
-.itinerary-card{
-
-    background:white;
-
-    border-radius:20px;
-
-    display:grid;
-
-    grid-template-columns:320px 90px 1fr 140px;
-
-    gap:20px;
-
-    align-items:center;
-
-    padding:14px;
-
-    margin-bottom:24px;
-
-    box-shadow:0 12px 25px rgba(0,0,0,.18);
-
-    transition:.3s;
-
+.ts-itin-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
 }
 
-.itinerary-card:hover{
-
-    transform:translateY(-5px);
-
-    box-shadow:0 18px 35px rgba(0,0,0,.22);
-
+.ts-itin-header-card h1 {
+  margin: 0;
+  font-family: var(--ts-font-display);
+  font-size: clamp(24px, 3vw, 32px);
+  color: var(--ts-ink);
 }
 
-/* ===========================
-   Image
-=========================== */
-
-.image-section{
-
-    height:210px;
-
+.ts-itin-subtitle {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  color: var(--ts-ink-muted);
 }
 
-.day-image{
-
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    border-radius:18px;
-
+.ts-itin-selector-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 260px;
 }
 
-/* ===========================
-   Day Section
-=========================== */
-
-.day-section{
-
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-
-    border-right:2px solid #ececec;
-
-    height:170px;
-
+.ts-itin-selector-box label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ts-ink-subtle);
 }
 
-.day-text{
-
-    font-size:20px;
-    color:#444;
-    font-weight:600;
-
+.ts-itin-selector-box select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ts-border-strong);
+  background: var(--ts-bg);
+  color: var(--ts-ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  outline: none;
 }
 
-.day-section h1{
-
-    font-size:46px;
-    color:#222;
-    margin-top:5px;
-
+.ts-itin-selector-box select:focus {
+  border-color: var(--ts-pine);
 }
 
-/* ===========================
-   Content
-=========================== */
-
-.content-section{
-
-    padding-right:10px;
-
+.ts-itin-loading,
+.ts-itin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-.route-title{
-
-    color:#1667ff;
-    font-size:26px;
-    font-weight:700;
-
-    margin-bottom:10px;
-
+.ts-itin-public-card {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 22px;
+  background: var(--ts-surface);
+  border: 1px solid var(--ts-border);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: var(--ts-shadow-sm);
 }
 
-.description{
-
-    font-size:16px;
-
-    line-height:1.35;
-
-    color:#555;
-
-    text-align:justify;
-
+.ts-itin-public-media {
+  height: 190px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ts-bg);
+  border: 1px solid var(--ts-border);
 }
 
-/* ===========================
-   Location
-=========================== */
-
-.location-card{
-
-    width:140px;
-
-    height:170px;
-
-    background:#eef5ff;
-
-    border-radius:18px;
-
-    display:flex;
-
-    flex-direction:column;
-
-    justify-content:center;
-
-    align-items:center;
-
-    text-align:center;
-
+.ts-itin-public-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.location-icon{
-
-    font-size:28px;
-
-    margin-bottom:10px;
-
+.ts-itin-public-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.location-card span{
-
-    font-size:12px;
-
-    letter-spacing:2px;
-
-    color:#5d7fb6;
-
-    font-weight:700;
-
+.ts-itin-public-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
 }
 
-.location-card h3{
-
-    margin-top:10px;
-
-    font-size:20px;
-
-    color:#1667ff;
-
+.ts-itin-public-day {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--ts-pine);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
 }
 
-/* ===========================
-   Responsive
-=========================== */
-
-@media(max-width:1100px){
-
-.itinerary-card{
-
-    grid-template-columns:1fr;
-
+.ts-itin-public-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ts-teal);
 }
 
-.day-section{
-
-    border-right:none;
-
-    border-bottom:2px solid #ececec;
-
-    height:auto;
-
-    padding-bottom:15px;
-
+.ts-itin-public-body h2 {
+  margin: 0 0 8px;
+  font-family: var(--ts-font-display);
+  font-size: 20px;
+  color: var(--ts-ink);
 }
 
-.location-card{
-
-    width:100%;
-
-    height:auto;
-
-    padding:18px;
-
+.ts-itin-public-body p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ts-ink-muted);
 }
 
-.image-section{
+@media (max-width: 720px) {
+  .ts-itin-public-card {
+    grid-template-columns: 1fr;
+  }
 
-    height:230px;
+  .ts-itin-public-media {
+    height: 190px;
+  }
 
-}
-
-}
-
-@media(max-width:768px){
-
-.itinerary-container{
-
-    width:95%;
-
-}
-
-.itinerary-title{
-
-    font-size:32px;
-
-}
-
-.image-section{
-
-    height:200px;
-
-}
-
-.route-title{
-
-    font-size:22px;
-
-}
-
-.description{
-
-    font-size:15px;
-
-}
-
-.day-section h1{
-
-    font-size:38px;
-
-}
-
-.location-card h3{
-
-    font-size:18px;
-
-}
-
-}
-.gps-card {
-
-    margin-top:30px;
-
-    width:300px;
-
-    padding:25px;
-
-    border-radius:20px;
-
-    background:
-    rgba(255,255,255,0.12);
-
-    backdrop-filter:blur(12px);
-
-    color:white;
-
-    border:
-    1px solid rgba(255,255,255,0.25);
-
-}
-
-
-.gps-card h3 {
-
-    font-size:22px;
-
-    margin-bottom:15px;
-
-}
-
-
-.gps-card p {
-
-    margin:8px 0;
-
+  .ts-itin-selector-box {
+    width: 100%;
+    min-width: 0;
+  }
 }

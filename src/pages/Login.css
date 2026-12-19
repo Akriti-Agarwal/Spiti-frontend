@@ -1,161 +1,530 @@
-.login-page{
+/* TripSync 2.0 — Editorial Travel Platform Login Page
+   Strictly scoped to `.ts-login-*` and `.ts-collage-*` classes. */
 
-    min-height:100vh;
-
-    background-size:cover;
-
-    background-position:center;
-
-    background-repeat:no-repeat;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
+.ts-login-shell {
+  min-height: 100dvh;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: 45fr 55fr;
+  background: #f6f3ec;
+  color: #1c2321;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
 }
 
-.login-overlay{
-
-    width:100%;
-    min-height:100vh;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    background:rgba(0,0,0,.45);
-
+/* ===========================
+   LEFT SECTION (45%)
+=========================== */
+.ts-login-left {
+  background: #f8f6f0;
+  padding: clamp(16px, 2.4vh, 30px) clamp(24px, 3vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid rgba(28, 35, 33, 0.08);
+  min-height: 0;
 }
 
-.login-card{
-
-    width:420px;
-
-    background:rgba(255,255,255,.92);
-
-    backdrop-filter:blur(8px);
-
-    padding:40px;
-
-    border-radius:18px;
-
-    box-shadow:0 8px 25px rgba(0,0,0,.3);
-
+.ts-login-left-inner {
+  width: 100%;
+  max-width: 510px;
+  display: flex;
+  flex-direction: column;
 }
 
-.login-card h1{
-
-    text-align:center;
-
-    margin-bottom:10px;
-
-    color:#0a4f70;
-
+.ts-login-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(12px, 2vh, 22px);
 }
 
-.login-card p{
-
-    text-align:center;
-
-    color:#666;
-
-    margin-bottom:30px;
-
+.ts-login-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.login-card input{
-
-    width:100%;
-
-    padding:14px;
-
-    margin-bottom:18px;
-
-    border-radius:8px;
-
-    border:1px solid #ccc;
-
-    font-size:16px;
-
+.ts-login-logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #173f38;
+  color: #f6f3ec;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.login-card button{
-
-    width:100%;
-
-    padding:14px;
-
-    border:none;
-
-    border-radius:8px;
-
-    background:#0077b6;
-
-    color:white;
-
-    font-size:17px;
-
-    cursor:pointer;
-
+.ts-login-logo-text {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #17211f;
 }
 
-.login-card button:hover{
-
-    background:#005f87;
-
+.ts-login-tagline {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #6b6356;
+  letter-spacing: 0.02em;
 }
 
-.register-link{
-
-    text-align:center;
-
-    margin-top:20px;
-
+.ts-login-intro {
+  margin-bottom: clamp(12px, 2vh, 20px);
 }
 
-.register-link a{
-
-    text-decoration:none;
-
-    color:#0077b6;
-
-    font-weight:bold;
-
-}
-.password-container{
-    position: relative;
-    margin-bottom: 18px;
+.ts-login-intro h1 {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(24px, min(2.15vw, 3.4vh), 31px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #17211f;
 }
 
-.password-container input{
-    width: 100%;
-    padding: 14px;
-    padding-right: 50px;   /* space for eye icon */
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    font-size: 16px;
-    margin-bottom: 0;
+.ts-login-intro p {
+  margin: clamp(6px, 0.9vh, 10px) 0 0;
+  font-size: clamp(13.5px, 1.65vh, 14.5px);
+  line-height: 1.48;
+  color: #4e5955;
 }
 
-.eye-btn{
-    position: absolute;
-    right: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    color: #666;
-    font-size: 20px;
-    width: auto !important;
-    padding: 0;
+/* Integrated Login Card */
+.ts-login-card {
+  background: #ffffff;
+  border: 1px solid rgba(28, 35, 33, 0.1);
+  border-radius: 18px;
+  padding: clamp(18px, 2.3vh, 24px) clamp(20px, 2.2vw, 26px);
+  box-shadow: 0 18px 40px -24px rgba(23, 33, 31, 0.22);
 }
 
-.eye-btn:hover{
-    color: #0077b6;
-    background: transparent;
+.ts-login-card-head {
+  margin-bottom: clamp(12px, 1.6vh, 18px);
+}
+
+.ts-login-card-head h2 {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(20px, 2.4vh, 24px);
+  font-weight: 600;
+  color: #17211f;
+  letter-spacing: -0.015em;
+}
+
+.ts-login-card-head p {
+  margin: 4px 0 0;
+  font-size: clamp(12.5px, 1.5vh, 13.5px);
+  color: #5d6864;
+}
+
+.ts-login-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.ts-login-alert svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.ts-login-alert.is-error {
+  background: #fef2f2;
+  border: 1px solid rgba(220, 38, 38, 0.24);
+  color: #991b1b;
+}
+
+.ts-login-alert.is-success {
+  background: #ecfdf5;
+  border: 1px solid rgba(5, 150, 105, 0.24);
+  color: #065f46;
+}
+
+.ts-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.6vh, 16px);
+}
+
+.ts-login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ts-login-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #24302d;
+}
+
+.ts-login-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #fcfbf8;
+  border: 1px solid rgba(28, 35, 33, 0.16);
+  border-radius: 11px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.ts-login-input-wrap:focus-within {
+  background: #ffffff;
+  border-color: #173f38;
+  box-shadow: 0 0 0 3px rgba(23, 63, 56, 0.12);
+}
+
+.ts-login-input-wrap.has-error {
+  border-color: #dc2626;
+}
+
+.ts-login-input-wrap.has-error:focus-within {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.ts-login-input-icon {
+  position: absolute;
+  left: 13px;
+  color: #707a76;
+  pointer-events: none;
+}
+
+.ts-login-input-wrap input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: clamp(10px, 1.3vh, 12px) 40px clamp(10px, 1.3vh, 12px) 38px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #182220;
+}
+
+.ts-login-input-wrap input::placeholder {
+  color: #8f9692;
+}
+
+.ts-login-eye-btn {
+  position: absolute;
+  right: 8px;
+  border: none;
+  background: transparent;
+  color: #616d69;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ts-login-eye-btn:hover {
+  background: #f1ede4;
+  color: #173f38;
+}
+
+.ts-login-eye-btn:focus-visible {
+  outline: 2px solid #173f38;
+  outline-offset: 1px;
+}
+
+.ts-login-error-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+.ts-login-submit {
+  margin-top: 2px;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: clamp(11px, 1.4vh, 13px) 20px;
+  border-radius: 11px;
+  border: none;
+  background: #173f38;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 10px 20px -10px rgba(23, 63, 56, 0.55);
+}
+
+.ts-login-submit:hover:not(:disabled) {
+  background: #102e29;
+  transform: translateY(-1px);
+  box-shadow: 0 14px 24px -10px rgba(23, 63, 56, 0.62);
+}
+
+.ts-login-submit:focus-visible {
+  outline: 2px solid #136f63;
+  outline-offset: 2px;
+}
+
+.ts-login-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.ts-login-register-prompt {
+  margin: clamp(12px, 1.7vh, 18px) 0 0;
+  text-align: center;
+  font-size: 13.5px;
+  color: #55605c;
+}
+
+.ts-login-register-prompt a {
+  color: #173f38;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ts-login-register-prompt a:hover {
+  color: #136f63;
+  text-decoration: underline;
+}
+
+.ts-login-footnote {
+  margin-top: 0;
+  padding-top: clamp(10px, 1.6vh, 18px);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #776f63;
+  text-align: center;
+}
+
+/* ===========================
+   RIGHT SECTION (55%) — 3-PHOTO EDITORIAL GALLERY
+=========================== */
+.ts-login-right {
+  background: #ece7dc;
+  padding: clamp(16px, 2.4vh, 28px) clamp(18px, 2.4vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 0;
+}
+
+.ts-login-collage {
+  width: 100%;
+  max-width: 920px;
+  max-height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: clamp(12px, 1.8vh, 18px) clamp(12px, 1.4vw, 18px);
+}
+
+.ts-collage-tile {
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 0.9vh, 9px);
+  min-height: 0;
+  min-width: 0;
+}
+
+.ts-collage-media {
+  width: 100%;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ts-collage-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 14px;
+  box-shadow: 0 14px 28px -18px rgba(18, 28, 25, 0.34);
+}
+
+.ts-collage-hero .ts-collage-media img {
+  max-height: 45dvh;
+}
+
+.ts-collage-coast .ts-collage-media img,
+.ts-collage-forest .ts-collage-media img {
+  max-height: 32dvh;
+}
+
+/* 3-Photo Grid Placement */
+.ts-collage-hero {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.ts-collage-coast {
+  grid-column: 1 / 2;
+  grid-row: 2;
+}
+
+.ts-collage-forest {
+  grid-column: 2 / 3;
+  grid-row: 2;
+}
+
+.ts-collage-hero-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px 0;
+}
+
+.ts-collage-hero-copy {
+  min-width: 0;
+}
+
+.ts-collage-floating-pill {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e2ebe7;
+  color: #173f38;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.ts-collage-caption-tag {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0d7a6f;
+  margin-bottom: 2px;
+}
+
+.ts-collage-hero-copy h2 {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(19px, 2.1vw, 26px);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  color: #17211f;
+}
+
+.ts-collage-hero-copy p {
+  margin: 2px 0 0;
+  font-size: clamp(12px, 1.4vh, 13.5px);
+  color: #4e5955;
+  font-weight: 500;
+}
+
+.ts-collage-tile-caption {
+  flex-shrink: 0;
+  padding: 0 4px 2px;
+  font-size: clamp(12px, 1.4vh, 13px);
+  font-weight: 700;
+  color: #1c2825;
+  letter-spacing: 0.01em;
+}
+
+/* ===========================
+   TABLET & MOBILE RESPONSIVENESS
+=========================== */
+@media (max-width: 1140px) {
+  .ts-login-left {
+    padding: clamp(16px, 2.4vh, 28px) 24px;
+  }
+
+  .ts-login-right {
+    padding: clamp(12px, 1.8vh, 20px);
+  }
+
+  .ts-login-collage {
+    grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .ts-collage-hero-footer {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+@media (max-width: 880px) {
+  .ts-login-shell {
+    height: auto;
+    min-height: 100dvh;
+    grid-template-columns: 1fr;
+  }
+
+  .ts-login-left {
+    order: 1;
+    border-right: none;
+    padding: 26px 18px 20px;
+    overflow-y: visible;
+  }
+
+  .ts-login-right {
+    order: 2;
+    height: auto;
+    padding: 0 18px 28px;
+    background: #f8f6f0;
+  }
+
+  .ts-login-collage {
+    height: auto;
+    grid-template-rows: auto auto;
+    gap: 12px;
+  }
+
+  .ts-collage-media {
+    flex: 0 1 auto;
+  }
+
+  .ts-collage-hero-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ts-login-card {
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .ts-login-collage {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .ts-collage-hero,
+  .ts-collage-coast,
+  .ts-collage-forest {
+    grid-column: 1;
+    grid-row: auto;
+  }
 }

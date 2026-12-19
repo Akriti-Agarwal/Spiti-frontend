@@ -1,4 +1,3 @@
-
 import api from "./axios";
 
 // Register
@@ -13,20 +12,30 @@ export const loginUser = async (loginData) => {
     return response.data;
 };
 
-// Get Profile
+// Get Current User Profile (ProfileController: GET /api/profile/me)
 export const getProfile = async () => {
     const response = await api.get("/profile/me");
     return response.data;
 };
 
-// Update Profile
+// Update Profile (AuthController: PUT /api/auth/me)
+// Supported fields in UpdateProfileRequestDTO: { name, phoneNumber }
 export const updateProfile = async (profileData) => {
-    const response = await api.put("/profile/me", profileData);
+    const response = await api.put("/auth/me", profileData);
     return response.data;
 };
 
-// Change Password
+// Upload Profile Picture (ProfileController: POST /api/profile/upload-pfp)
+export const uploadProfilePicture = async (file) => {
+    const formData = new FormData();
+    formData.append("file", file);
+    const response = await api.post("/profile/upload-pfp", formData);
+    return response.data;
+};
+
+// Change Password (AuthController: PUT /api/auth/change-password)
+// Supported fields in ChangePasswordRequestDTO: { oldPassword, newPassword }
 export const changePassword = async (passwordData) => {
-    const response = await api.put("/profile/change-password", passwordData);
+    const response = await api.put("/auth/change-password", passwordData);
     return response.data;
 };

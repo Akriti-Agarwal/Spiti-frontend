@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Expedition cover placeholder">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#173f38" />
+      <stop offset="55%" stop-color="#0f2b27" />
+      <stop offset="100%" stop-color="#132220" />
+    </linearGradient>
+    <linearGradient id="ridgeFar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2a5c53" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#173732" stop-opacity="0.9" />
+    </linearGradient>
+    <linearGradient id="ridgeNear" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1f4942" />
+      <stop offset="100%" stop-color="#0e221e" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#sky)" />
+
+  <!-- Subtle compass/horizon rings -->
+  <circle cx="400" cy="185" r="96" fill="none" stroke="#8ce9d8" stroke-opacity="0.16" stroke-width="1.5" />
+  <circle cx="400" cy="185" r="64" fill="none" stroke="#8ce9d8" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 6" />
+  <circle cx="400" cy="185" r="18" fill="#8ce9d8" fill-opacity="0.18" />
+
+  <!-- Distant mountain range -->
+  <path d="M0 365 L130 245 L245 318 L390 210 L535 305 L665 230 L800 335 L800 500 L0 500 Z" fill="url(#ridgeFar)" />
+
+  <!-- Foreground mountain silhouette -->
+  <path d="M0 415 L175 295 L315 372 L470 268 L625 360 L800 285 L800 500 L0 500 Z" fill="url(#ridgeNear)" />
+
+  <!-- Subtle route line -->
+  <path d="M90 445 Q 250 385 400 415 T 710 380" fill="none" stroke="#8ce9d8" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="6 8" />
+</svg>
