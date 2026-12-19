@@ -1,4 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom";
+import { resolveMediaUrl } from "../api/axios";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "./MemberDetails.css";
@@ -13,6 +14,7 @@ function MemberDetails() {
 
 
     const member = location.state;
+    const avatarSrc = resolveMediaUrl(member?.profilePicture);
 
 
 
@@ -56,10 +58,10 @@ function MemberDetails() {
 
                         {
 
-                            member.profilePicture ? (
+                            avatarSrc ? (
 
                                 <img
-                                    src={member.profilePicture}
+                                    src={avatarSrc}
                                     alt={member.name}
                                 />
 

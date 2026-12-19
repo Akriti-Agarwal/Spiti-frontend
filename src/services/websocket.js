@@ -33,7 +33,14 @@ export const connectWebSocket = (tripIdOrOptions, legacyOnLocation) => {
         stompClient = null;
     }
 
-    const wsUrl = import.meta.env.VITE_WS_URL || `${BACKEND_ORIGIN}/ws`;
+    const rawWsUrl = (import.meta.env.VITE_WS_URL || "")
+        .trim()
+        .replace(/\/+$/, "");
+    const wsUrl = rawWsUrl
+        ? rawWsUrl.endsWith("/ws")
+            ? rawWsUrl
+            : `${rawWsUrl}/ws`
+        : `${BACKEND_ORIGIN}/ws`;
     const initialToken = localStorage.getItem("token");
 
     let hasConnectedOnce = false;

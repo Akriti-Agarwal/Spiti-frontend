@@ -1,7 +1,14 @@
 import axios from "axios";
 
-export const API_BASE_URL =
-    import.meta.env.VITE_API_BASE_URL || "http://localhost:8080/api";
+const rawApiBase = (
+    import.meta.env.VITE_API_BASE_URL || "http://localhost:8080/api"
+)
+    .trim()
+    .replace(/\/+$/, "");
+
+export const API_BASE_URL = rawApiBase.endsWith("/api")
+    ? rawApiBase
+    : `${rawApiBase}/api`;
 
 export const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, "");
 
@@ -15,13 +22,28 @@ export const resolveMediaUrl = (rawUrl) => {
     const trimmed = rawUrl.trim();
     if (!trimmed) return "";
 
-    if (trimmed.startsWith("http://localhost:8080")) {
-        return trimmed.replace("http://localhost:8080", BACKEND_ORIGIN);
+    if (
+        trimmed.startsWith("http://localhost:8080") ||
+        trimmed.startsWith("http://127.0.0.1:8080")
+    ) {
+        return trimmed.replace(
+            /^http:\/\/(localhost|127\.0\.0\.1):8080/,
+            BACKEND_ORIGIN
+        );
+    }
+    if (
+        trimmed.startsWith("http://") ||
+        trimmed.startsWith("https://") ||
+        trimmed.startsWith("data:") ||
+        trimmed.startsWith("blob:") ||
+        trimmed.startsWith("/assets/")
+    ) {
+        return trimmed;
     }
     if (trimmed.startsWith("/")) {
         return `${BACKEND_ORIGIN}${trimmed}`;
     }
-    return trimmed;
+    return `${BACKEND_ORIGIN}/${trimmed}`;
 };
 
 const api = axios.create({

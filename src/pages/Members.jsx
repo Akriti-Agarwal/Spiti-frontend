@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import api from "../api/axios";
+import api, { resolveMediaUrl } from "../api/axios";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "./Members.css";
@@ -71,9 +71,6 @@ const changeRole = async (id) => {
 
 };
     const removeMember = async (id) => {
-
-
-        const token = localStorage.getItem("token");
 
 
         const confirmRemove = window.confirm(
@@ -161,9 +158,10 @@ await api.delete(`/members/${id}`);
 
                             (
 
-                                members.map((member)=>(
+                                members.map((member)=>{
+                                    const avatarSrc = resolveMediaUrl(member.profilePicture);
 
-
+                                    return (
                                     <div 
                                         className="member-card"
                                         key={member.id}
@@ -175,10 +173,10 @@ await api.delete(`/members/${id}`);
 
 
                                             {
-                                                member.profilePicture ? (
+                                                avatarSrc ? (
 
                                                     <img
-                                                        src={member.profilePicture}
+                                                        src={avatarSrc}
                                                         alt={member.name}
                                                     />
 
@@ -332,7 +330,7 @@ await api.delete(`/members/${id}`);
 
 
 
-                                ))
+                                )})
 
                             )
 

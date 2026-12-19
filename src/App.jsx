@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -6,25 +7,45 @@ import {
 } from "react-router-dom";
 
 import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Dashboard from "./pages/Dashboard";
-import UserDashboard from "./pages/UserDashboard";
-import MyTrips from "./pages/MyTrips";
-import TripDetails from "./pages/TripDetails";
-import Profile from "./pages/Profile";
-import UpdateProfile from "./pages/UpdateProfile";
-import ChangePassword from "./pages/ChangePassword";
-import Settings from "./pages/Settings";
-import Notifications from "./pages/Notifications";
-import Itinerary from "./pages/Itinerary";
-import Members from "./pages/Members";
-import MemberDetails from "./pages/MemberDetails";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminRoute from "./components/AdminRoute";
-import PlatformAdminDashboard from "./pages/PlatformAdminDashboard";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import "./styles/tripsync-shared.css";
+
+const Register = lazy(() => import("./pages/Register"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const UserDashboard = lazy(() => import("./pages/UserDashboard"));
+const MyTrips = lazy(() => import("./pages/MyTrips"));
+const TripDetails = lazy(() => import("./pages/TripDetails"));
+const Profile = lazy(() => import("./pages/Profile"));
+const UpdateProfile = lazy(() => import("./pages/UpdateProfile"));
+const ChangePassword = lazy(() => import("./pages/ChangePassword"));
+const Settings = lazy(() => import("./pages/Settings"));
+const Notifications = lazy(() => import("./pages/Notifications"));
+const Itinerary = lazy(() => import("./pages/Itinerary"));
+const Members = lazy(() => import("./pages/Members"));
+const MemberDetails = lazy(() => import("./pages/MemberDetails"));
+const PlatformAdminDashboard = lazy(() => import("./pages/PlatformAdminDashboard"));
+
+function RouteLoadingFallback() {
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "var(--ts-bg, #f5f7f6)",
+        color: "var(--ts-ink, #0f1f1c)",
+        fontFamily: "var(--ts-font-sans, sans-serif)",
+        fontWeight: 600,
+      }}
+    >
+      Loading TripSync...
+    </div>
+  );
+}
 
 function NotFoundPage() {
   const navigate = useNavigate();
@@ -54,7 +75,8 @@ function NotFoundPage() {
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
@@ -201,7 +223,8 @@ function App() {
         />
 
         <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

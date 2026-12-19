@@ -99,8 +99,6 @@ function UserDashboard() {
             ]);
 
             if (tripsResult.status === "fulfilled") {
-                console.log("EXPEDITION API RESULT:", tripsResult.value);
-                console.log("NORMALIZED TRIPS:", tripsResult.value.trips);
                 setTrips(tripsResult.value.trips || []);
                 setMissingEndpoints(tripsResult.value.missingEndpoints || []);
             } else {
